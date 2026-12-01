@@ -1,0 +1,8 @@
+numpy
+scipy
+matplotlib
+pandas
+statsmodels<0.16
+scikit-learn
+mrestimator
+criticality_tumbleweed @ git+https://github.com/seacore219/criticality_tumbleweed.git

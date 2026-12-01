@@ -1,0 +1,12 @@
+data/
+results/
+figures/
+2_nrp/jobs/
+*.npz
+*.tgz
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+chk/
+run_all.log

@@ -1,0 +1,13 @@
+# Shared disk for code and results: CephFS (ReadWriteMany), US Central region (closest to WashU / Argonne).
+# Other regions: rook-cephfs (West), rook-cephfs-east, rook-cephfs-south-east.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: loop-data
+  namespace: anl-spcnc
+spec:
+  storageClassName: rook-cephfs-central
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 20Gi

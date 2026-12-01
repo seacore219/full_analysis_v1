@@ -1,0 +1,20 @@
+# Short-lived pod to copy the code onto the disk and the results back (kubectl cp / exec). Delete it when done.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: loop-transfer
+  namespace: anl-spcnc
+spec:
+  restartPolicy: Never
+  containers:
+    - name: transfer
+      image: python:3.12-slim
+      command: ["sleep", "7200"]
+      resources:
+        requests: {cpu: "100m", memory: 256Mi}
+        limits: {cpu: "100m", memory: 256Mi}
+      volumeMounts:
+        - {name: data, mountPath: /data}
+  volumes:
+    - name: data
+      persistentVolumeClaim: {claimName: loop-data}
